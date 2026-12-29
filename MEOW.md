@@ -1,5 +1,5 @@
 # Meow TV 订阅说明（meow 分支）
-本分支给猫窝 Meow TV 使用，包含点播站点和直播源。点播用 `csp_` 站点 + dex 爬虫包，适合电视「本机执行」；直播以国内频道为主，同时保留港澳台、海外及中文频道列表供切换。
+本分支给猫窝 Meow TV 使用，包含海外点播站点和直播源。**点播只保留海外站点**，不再混入 TVBox 主配置（`jsm.json`）里已有的国内/综合站点，方便两个软件分开搜片；**直播不区分国内外**，12 组列表全部保留，国内、港澳台、海外频道都在同一入口切换。
 
 ## 订阅地址
 
@@ -11,9 +11,9 @@ https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json
 
 | 配置 | 说明 |
 | --- | --- |
-| `meow.json` | Meow TV 点播（43 个站点）+ 直播（12 组）订阅 |
-| `jar/spider.jar` | 主爬虫包（dex），多数点播站点共用 |
-| `nitan.png`（站点单独引用） | 泥潭爬虫包（dex），供欧乐/爱壹帆/咕噜4K 使用 |
+| `meow.json` | Meow TV 点播（5 个海外站点）+ 直播（12 组）订阅 |
+| `jar/spider.jar` | 主爬虫包（dex） |
+| `nitan.png`（站点单独引用） | 泥潭爬虫包（dex），供 5 个海外点播站点使用 |
 
 主爬虫包地址：
 
@@ -27,53 +27,17 @@ https://raw.githubusercontent.com/akiivi/tvbox/meow/jar/spider.jar;md5;979a0f386
 https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6bea02aad5b5d6aba21074a
 ```
 
-## 点播站点（43 个）
+## 点播站点（5 个，仅海外）
 
-| # | 名称 | key | 接口 | 备注 |
+| # | 名称 | key | 接口 | 访问说明 |
 | --- | --- | --- | --- | --- |
-| 1 | 飞宇影院 | `fyyy` | `csp_XBPQ` |  |
-| 2 | 热播 • APP | `热播影视` | `csp_AppRJ` |  |
-| 3 | 一起 • APP | `一起影视` | `csp_AppYQK` |  |
-| 4 | 看么 • APP | `看么` | `csp_KanJuMe` |  |
-| 5 | 咕噜 • APP | `咕噜` | `csp_Gulu` |  |
-| 6 | 多多 • 4K | `多多` | `csp_PanWebShare` |  |
-| 7 | 师兄 • APP | `师兄` | `csp_AppV7` |  |
-| 8 | 剧圈 • APP | `剧圈99` | `csp_App99` |  |
-| 9 | 半日 • APP | `半日99` | `csp_App99` |  |
-| 10 | 天堂 • APP | `天堂` | `csp_AppDrama` |  |
-| 11 | 橘汁 • APP | `橘汁` | `csp_AppDrama` |  |
-| 12 | 华谊 • APP | `华谊` | `csp_AppDrama` |  |
-| 13 | 苹果 • APP | `苹果` | `csp_AppDrama` |  |
-| 14 | 蓝鹰 • APP | `蓝鹰` | `csp_AppQi` |  |
-| 15 | 蓝鸟 • APP | `蓝鸟` | `csp_AppQi` |  |
-| 16 | 看剧 • 影视 | `看剧` | `csp_KanJuAI` |  |
-| 17 | 星辰 • 影视 | `星辰影视` | `csp_XingChen` |  |
-| 18 | 旺旺 • 影视 | `旺旺影视` | `csp_Wwys` |  |
-| 19 | 独播 • 影视 | `独播影视` | `csp_Duboku` |  |
-| 20 | 瓜子 • 影视 | `瓜子影视` | `csp_Gz360` |  |
-| 21 | 金牌 • 影视 | `金牌影视` | `csp_Jpys` |  |
-| 22 | 爱看 • 影视 | `爱看机器人` | `csp_Ikanbot` |  |
-| 23 | 1905 • 影视 | `1905` | `csp_Web1905` |  |
-| 24 | 玩偶 • 4K | `玩偶` | `csp_Wogg` |  |
-| 25 | 快映 • 4K | `快映` | `csp_PanWebShare` |  |
-| 26 | 木偶 • 4K | `木偶` | `csp_PanWebShare` |  |
-| 27 | 闪电 • 4K | `闪电` | `csp_PanWebShare` |  |
-| 28 | 虎斑 • 4K | `虎斑` | `csp_PanWebShare` |  |
-| 29 | 花卷 • 4K | `花卷` | `csp_PanWebShareHJ` |  |
-| 30 | 立播 • 4K | `立播` | `csp_Libvio` |  |
-| 31 | 七味 • 4K | `七味` | `csp_Qiwei` |  |
-| 32 | 指南 • 4K | `指南` | `csp_4KZhinan` |  |
-| 33 | 茉莉 • 4K | `茉莉` | `csp_HDmoli` |  |
-| 34 | 泡沫 • 4K | `泡沫` | `csp_Pomo` |  |
-| 35 | 搬运 • 4K | `搬运` | `csp_BanYunDao` |  |
-| 36 | 荐片 • 磁力 | `荐片` | `csp_JianPian` |  |
-| 37 | 美剧迷 • 磁力 | `美剧迷` | `csp_MeijuMi` |  |
-| 38 | 电影港 • 磁力 | `电影港` | `csp_DianYingG` |  |
-| 39 | New6V • 磁力 | `New6v` | `csp_New6v` |  |
-| 40 | 迅雷吧 • 磁力 | `迅雷吧` | `csp_Xunlei8` |  |
-| 41 | 欧乐影院 • 海外 | `oulevod` | `csp_Ol` | 需代理（海外节点） |
-| 42 | 爱壹帆 • 海外 | `iyf` | `csp_Iyf` | 需代理（海外节点） |
-| 43 | 咕噜4K • 海外 | `gulu4k` | `csp_Gl` | 需代理（海外节点） |
+| 1 | 欧乐影院 • 海外 | `oulevod` | `csp_Ol` | 需经 HA 代理（站点 `olehdtv.com` 直连 403） |
+| 2 | 爱壹帆 • 海外 | `iyf` | `csp_Iyf` | 需经 HA 代理（接口 `api.tripdata.app` 直连 403） |
+| 3 | 咕噜4K • 海外 | `gulu4k` | `csp_Gl` | 需经 HA 代理（`glgl.tv` 直连超时） |
+| 4 | 爱瓜TV • 海外 | `aigua` | `csp_Ag` | 直连/代理均可达；配置已加代理兜底 |
+| 5 | 优视频(U视) • 海外 | `uvod` | `csp_Ysp` | 需经 HA 代理（`www.uvod.tv` / `api-h5.uvod.tv` 直连 403） |
+
+> 已从 Meow 点播中移除原 40 个国内/综合站点（飞宇、热播、一起、看么、咕噜 APP、独播、瓜子、金牌、1905、磁力类等）。这些内容留在 TVBox 的 `jsm.json` 中，不在 Meow 重复出现。直播仍保持 12 组，未做国内外区分。
 
 ## 直播源（12 组）
 
@@ -96,29 +60,41 @@ https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6be
 1. Meow TV「设置 → 本机执行」启动本机网关。
 2. 「搜索与源 → 配置地址」填订阅地址，读取后选「切换（替换）」并确认导入。
 3. 直播源如未随配置带入，在「设置 → 直播源 → 从 TVBox / 源包导入直播源」粘贴同一个订阅地址，勾选导入。
-4. 点播在首页/搜索使用，直播在独立「直播」入口切换源。
+4. 点播只会在 5 个海外站点中搜索；直播在独立「直播」入口切换 12 组源。
+5. 电脑/电视的系统代理或 Meow 内置全局代理保持开启，否则爱壹帆/优视频/咕噜4K 等直连会 403 或超时。
 
 ## 本机网络测试记录（Windows + HA 代理）
 
-测试方式：在用户 Windows 本机用同一命令分别直连和显式经 `http://192.168.1.96:7890` 请求，不修改电脑系统代理。
+测试方式：在用户 Windows 本机用同一命令分别直连和显式经 `http://192.168.1.96:7890` 请求，不修改电脑系统代理。以下均为 2026-12-29 复测结果。
 
-### 点播海外源
+### 点播海外源（已加入 Meow）
 
 | 站点/域名 | 国内直连 | 经 HA 代理 | 结论 |
 | --- | --- | --- | --- |
-| 欧乐影院（olehdtv.com / olelive.com） | 403 | 200 | 已加入 `meow.json` |
-| 爱壹帆（uvod.tv / api-h5.uvod.tv） | 403 | 200 | 已加入 `meow.json` |
-| 咕噜4K（glgl.tv） | 超时 | 200 | 已加入 `meow.json` |
-| 独播库（dbku.tv） | 200 | 200 | 直连可用，已有独播源故不重复添加 |
-| 橘汁（gdsaj.hzhcbkj.cn） | 200 | 200 | 直连可用，已有橘汁源故不重复添加 |
-| 在线之家（zxzj.vip） | 超时 | SSL 失败 | 未加入 |
-| 鸭奈飞（yanetflix.com） | 超时 | 526 | 未加入 |
-| 奈飞中文 / 美剧网 / 4K电影网 / 小宝影院 | 失败或 403 | 403 / 502 / SSL失败 / 403 | 未加入 |
+| 欧乐影院（`www.olehdtv.com`） | 403 | 200 | 已加入 `meow.json`（`csp_Ol`） |
+| 爱壹帆（`api.tripdata.app` 真实接口 `List/GetFilterTagsData`） | 403 | 200 | 已加入 `meow.json`（`csp_Iyf`） |
+| 咕噜4K（`glgl.tv`） | 超时 | 200 | 已加入 `meow.json`（`csp_Gl`） |
+| 爱瓜TV（`aigua8.com`；接口 `tvapi211.magicetech.com`） | 200 | 200 | 已加入 `meow.json`（`csp_Ag`） |
+| 优视频/U视（`www.uvod.tv`；接口 `api-h5.uvod.tv`） | 403 | 200 | 已加入 `meow.json`（`csp_Ysp`，与爱壹帆不是同一接口） |
+
+### 点播候选源（未加入）
+
+| 站点/域名 | 国内直连 | 经 HA 代理 | 结论 |
+| --- | --- | --- | --- |
+| 独播库（`www.dbku.tv`） | 200 | 200 | TVBox `jsm.json` 已有独播影视，按“两个软件区分”不加入 |
+| 瓜子影视（`gz360.tv`） | 200 | 200 | TVBox 已有瓜子影视，不重复加入 |
+| 金牌影院（`www.hkybqufgh.com`） | 超时 | 200 | 页面可开，但 TVBox 已有金牌影视，本次不重复加入 |
+| 小宝影院（`xiaobaovod.com`） | 200（页面可取） | 200（页面可取） | 首页和搜索 suggest 可达，但 Meow 暂无现成 csp 规则直接接；本轮未加入 |
+| 在线之家（`www.zxzj.site`） | 超时（首次偶发 200） | 200 但跳转停放页 `router.parklogic.com` | 域名已停放/失效，不加入 |
+| 鸭奈飞 CMS（`newtv.yanaifei.cn`） | 域名解析失败 | 502 | 不加入 |
+| 鸭奈飞备用（`netflix.mom`） | 域名解析失败 | SSL EOF | 不加入 |
+| 奈飞中文（`www.naifei.org`） | 超时 | 403 | 不加入 |
+| 奈飞云 CMS（`45.125.46.41:4433`） | 拒绝连接 | 502 | 不加入 |
 
 ### 直播源
 
-- 当前配置内 8 组直播源：直连与 HA 代理均返回 200。
-- 补测旧配置中 16 组直播源，补回以下 4 组可用源（已加入 `meow.json`）：
+- 当前配置内 12 组直播源：此前已逐一实测直连/HA 代理，返回 200。
+- 在旧配置 16 组直播源中补回以下 4 组可用源（均已加入 `meow.json`）：
 
 | 名称 | 直连 | 经 HA 代理 | 结论 |
 | --- | --- | --- | --- |
@@ -130,10 +106,13 @@ https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6be
 > 未加入：YanG•综合/直播/体育（代理断开）、MemoryC•综合（404）、Ray•综合（404）、肥猫•综合（404）、俊于•综合（404/502）；电台、MV、YouTube 非本次主要电视直播需求，暂未重复加入。
 
 ## 代理与测试说明
-- `meow.json` 的 `proxy` 列表已补充海外站点域名通配（`olelive`、`olehdtv`、`uvod`、`tripdata`、`glgl`、`hkybqufgh`），供支持按 host 代理的客户端使用；Meow 自身的全局代理在「设置 → 网络与加速 → 代理」配置。
+- `meow.json` 的 `proxy` 列表已补充海外站点域名通配（`olelive`、`olehdtv`、`uvod`、`tripdata`、`glgl`、`aigua8`、`magicetech`），供支持按 host 代理的客户端使用；Meow 自身的全局代理在「设置 → 网络与加速 → 代理」配置。
 - 电视原生播放器默认直连，如需播放流量也走代理，需开启「原生播放器（TV / iOS）也走代理」。
 - 代理可以绕开直连线路被限速/封锁的场景，但会消耗代理流量；若瓶颈在代理节点或源站本身，则无法绕开。
 
+## 测试边界
+- 以上为电脑端真实网络请求（直连 + HA 代理）结果，不等同于已在电视端 Meow TV 内逐部播放；新加入的爱瓜TV、优视频如果电视端搜到但播放失败，可在 Meow 里切回爱壹帆/欧乐/咕噜4K，或反馈具体片名再按爬虫源排查。
+
 ## 上游说明
-- 点播站点整理自现有 `jsm.json` 的 `csp_` 站点（主爬虫包为仓库内 `jar/spider.jar`）；新增海外站点来自 `nitan-tv/nitan` 配置，站点单独引用其 `nitan.png` 爬虫包。
+- 点播站点均来自 `nitan-tv/nitan` 爬虫包，站点单独引用其 `nitan.png`；本分支不再合并 `jsm.json` 的国内 `csp_` 站点。
 - 直播列表来自公开聚合源及旧配置补回项：`deshicunxinzhi/iptv-live`、`jamsluuuuu/iptv`、`iptv-org/iptv`、`live.zbds.top`、`peterhchina/iptv`、`epg.pw`、`qist/tvbox`、`fanmingming/live`、`YueChan/Live`、`Yoursmile7/TVBox`。
