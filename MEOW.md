@@ -11,7 +11,7 @@ https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json
 
 | 配置 | 说明 |
 | --- | --- |
-| `meow.json` | Meow TV 点播（43 个站点）+ 直播订阅 |
+| `meow.json` | Meow TV 点播（43 个站点）+ 直播（12 组）订阅 |
 | `jar/spider.jar` | 主爬虫包（dex），多数点播站点共用 |
 | `nitan.png`（站点单独引用） | 泥潭爬虫包（dex），供欧乐/爱壹帆/咕噜4K 使用 |
 
@@ -75,18 +75,22 @@ https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6be
 | 42 | 爱壹帆 • 海外 | `iyf` | `csp_Iyf` | 需代理（海外节点） |
 | 43 | 咕噜4K • 海外 | `gulu4k` | `csp_Gl` | 需代理（海外节点） |
 
-## 直播源（8 组）
+## 直播源（12 组）
 
 | # | 名称 | 地址 |
 | --- | --- | --- |
-| 1 | 精选综合（含海外） | <https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/live.m3u8> |
-| 2 | 国内+港澳台+海外 | <https://raw.githubusercontent.com/jamsluuuuu/iptv/main/china-hk-mo-tw-live.m3u> |
-| 3 | 央视/卫视/地方 | <https://live.zbds.top/tv/iptv4.m3u> |
-| 4 | CCTV专用 | <https://peterhchina.github.io/iptv/CNTV-V4.m3u> |
-| 5 | 中文频道 | <https://iptv-org.github.io/iptv/languages/zho.m3u> |
-| 6 | 香港澳门 | <https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/hmtv.m3u8> |
-| 7 | 台湾 | <https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/tw.m3u8> |
-| 8 | 国内综合（备用） | <https://epg.pw/test_channels.m3u> |
+| 1 | 初秋语•ipv4 | <https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/list.txt> |
+| 2 | 范明明•ipv6 | <https://live.fanmingming.com/tv/m3u/ipv6.m3u> |
+| 3 | YueChan•综合 | <https://gh-proxy.com/https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u> |
+| 4 | Yoursmile•综合 | <https://agit.ai/Yoursmile7/TVBox/raw/branch/master/live.txt> |
+| 5 | 精选综合（含海外） | <https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/live.m3u8> |
+| 6 | 国内+港澳台+海外 | <https://raw.githubusercontent.com/jamsluuuuu/iptv/main/china-hk-mo-tw-live.m3u> |
+| 7 | 央视/卫视/地方 | <https://live.zbds.top/tv/iptv4.m3u> |
+| 8 | CCTV专用 | <https://peterhchina.github.io/iptv/CNTV-V4.m3u> |
+| 9 | 中文频道 | <https://iptv-org.github.io/iptv/languages/zho.m3u> |
+| 10 | 香港澳门 | <https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/hmtv.m3u8> |
+| 11 | 台湾 | <https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/tw.m3u8> |
+| 12 | 国内综合（备用） | <https://epg.pw/test_channels.m3u> |
 
 ## 使用方式
 1. Meow TV「设置 → 本机执行」启动本机网关。
@@ -97,6 +101,8 @@ https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6be
 ## 本机网络测试记录（Windows + HA 代理）
 
 测试方式：在用户 Windows 本机用同一命令分别直连和显式经 `http://192.168.1.96:7890` 请求，不修改电脑系统代理。
+
+### 点播海外源
 
 | 站点/域名 | 国内直连 | 经 HA 代理 | 结论 |
 | --- | --- | --- | --- |
@@ -109,7 +115,19 @@ https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6be
 | 鸭奈飞（yanetflix.com） | 超时 | 526 | 未加入 |
 | 奈飞中文 / 美剧网 / 4K电影网 / 小宝影院 | 失败或 403 | 403 / 502 / SSL失败 / 403 | 未加入 |
 
-> 说明：以上测试验证的是站点入口/域名经本机与 HA 代理的连通性；插件实际出片仍需在 Meow TV 中点击播放确认。
+### 直播源
+
+- 当前配置内 8 组直播源：直连与 HA 代理均返回 200。
+- 补测旧配置中 16 组直播源，补回以下 4 组可用源（已加入 `meow.json`）：
+
+| 名称 | 直连 | 经 HA 代理 | 结论 |
+| --- | --- | --- | --- |
+| 初秋语•ipv4 | 200 | 200 | 已加入；代理更快 |
+| 范明明•ipv6 | 超时 | 200 | 已加入（需代理） |
+| YueChan•综合 | SSL 超时 | 200 | 已加入（需代理） |
+| Yoursmile•综合 | 200 | 200 | 已加入 |
+
+> 未加入：YanG•综合/直播/体育（代理断开）、MemoryC•综合（404）、Ray•综合（404）、肥猫•综合（404）、俊于•综合（404/502）；电台、MV、YouTube 非本次主要电视直播需求，暂未重复加入。
 
 ## 代理与测试说明
 - `meow.json` 的 `proxy` 列表已补充海外站点域名通配（`olelive`、`olehdtv`、`uvod`、`tripdata`、`glgl`、`hkybqufgh`），供支持按 host 代理的客户端使用；Meow 自身的全局代理在「设置 → 网络与加速 → 代理」配置。
@@ -118,4 +136,4 @@ https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6be
 
 ## 上游说明
 - 点播站点整理自现有 `jsm.json` 的 `csp_` 站点（主爬虫包为仓库内 `jar/spider.jar`）；新增海外站点来自 `nitan-tv/nitan` 配置，站点单独引用其 `nitan.png` 爬虫包。
-- 直播列表来自公开聚合源：`deshicunxinzhi/iptv-live`、`jamsluuuuu/iptv`、`iptv-org/iptv`、`live.zbds.top`、`peterhchina/iptv`、`epg.pw`。
+- 直播列表来自公开聚合源及旧配置补回项：`deshicunxinzhi/iptv-live`、`jamsluuuuu/iptv`、`iptv-org/iptv`、`live.zbds.top`、`peterhchina/iptv`、`epg.pw`、`qist/tvbox`、`fanmingming/live`、`YueChan/Live`、`Yoursmile7/TVBox`。
