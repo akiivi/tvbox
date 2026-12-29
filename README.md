@@ -2,6 +2,14 @@
 
 OK影视、TVBox 配置文件。所有资源均来自于各路大神无私分享，如有侵权，请联系删除。
 
+## Meow TV 订阅（meow 分支）
+
+- 分支：`meow`
+- 订阅地址：`https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json`
+- 详细说明与全部点播/直播地址：[MEOW.md](./MEOW.md)
+- 点播：40 个 `csp_` 站点；直播：8 组（国内为主，另含港澳台/海外/中文频道可切换）
+- 爬虫包：`https://raw.githubusercontent.com/akiivi/tvbox/meow/jar/spider.jar;md5;979a0f38641dc90f27fcb0f1209cf025`
+
 ## 免责声明
 
 所有以任何方式查看本仓库内容的人、或直接或间接使用本仓库内容的使用者都应仔细阅读此声明。本仓库管理者保留随时更改或补充此免责声明的权利。一旦使用、复制、修改了本仓库内容，则视为您已接受此免责声明。
