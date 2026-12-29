@@ -101,12 +101,12 @@
  ],
  "lives": [
   {
-   "name": "实测精选（直连 132 路）",
+   "name": "实测精选（直连 145 路）",
    "type": 0,
    "url": "https://raw.githubusercontent.com/akiivi/tvbox/meow/live/curated.m3u"
   },
   {
-   "name": "央视全套（需代理 22 路）",
+   "name": "完整备用（代理 48 路）",
    "type": 0,
    "url": "https://raw.githubusercontent.com/akiivi/tvbox/meow/live/cctv-proxy.m3u"
   },
@@ -120,9 +120,17 @@
  "ads": [],
  "proxy": [
   {
-   "name": "仅央视代理列表走 HA 代理，点播与直连直播不走代理",
+   "name": "仅代理直播列表走 HA 代理，点播与直连直播不走代理",
    "hosts": [
-    "mursor.ottiptv.cc"
+    "4gtv.cnlive.club",
+    "50.7.38.210",
+    "d2jc41c1shgcol.cloudfront.net",
+    "h5cdn3.kylintv.tv",
+    "h5cul1yar48um3t.wcetv.com",
+    "live.264788.xyz",
+    "mursor.ottiptv.cc",
+    "php.jdshipin.com",
+    "restream.pdtvhd.com"
    ],
    "urls": [
     "http://192.168.1.96:7890"
