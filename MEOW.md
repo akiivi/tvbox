@@ -85,7 +85,7 @@ https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6be
 | 瓜子影视（`gz360.tv`） | 200 | 200 | TVBox 已有瓜子影视，不重复加入 |
 | 金牌影院（`www.hkybqufgh.com`） | 超时 | 200 | 页面可开，但 TVBox 已有金牌影视，本次不重复加入 |
 | 小宝影院（`xiaobaovod.com`） | 200（页面可取） | 200（页面可取） | 首页和搜索 suggest 可达，但 Meow 暂无现成 csp 规则直接接；本轮未加入 |
-| 在线之家（`www.xzxj.site`） | 超时（首次偶发 200） | 200 但跳转停放页 `router.parklogic.com` | 域名已停放/失效，不加入 |
+| 在线之家（`www.zxzj.site`） | 超时（首次偶发 200） | 200 但跳转停放页 `router.parklogic.com` | 域名已停放/失效，不加入 |
 | 鸭奈飞 CMS（`newtv.yanaifei.cn`） | 域名解析失败 | 502 | 不加入 |
 | 鸭奈飞备用（`netflix.mom`） | 域名解析失败 | SSL EOF | 不加入 |
 | 奈飞中文（`www.naifei.org`） | 超时 | 403 | 不加入 |
