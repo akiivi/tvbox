@@ -2,17 +2,18 @@
 
 基于 `qist/tvbox` 维护的个人电视配置仓库，保留原有 TVBox / OK影视配置文件，并新增猫窝 Meow TV 专用订阅分支 `meow`。所有资源均来自各路网友分享，如有侵权，请联系删除。
 
-## Meow TV 订阅（`meow` 分支）
+## FongMi / Meow TV 订阅（`meow` 分支）
 
 - 分支：`meow`
 - 订阅地址：`https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json`
 - 详细说明与全部点播 / 直播地址：[MEOW.md](https://github.com/akiivi/tvbox/blob/meow/MEOW.md)
 - 点播：5 个海外站点（欧乐影院、爱壹帆、咕噜4K、爱瓜TV、优视频/U视），与 TVBox 的 `jsm.json` 明确区分，不再放国内/综合点播站；海外站点需经代理（爱瓜TV 直连也可达，配置仍保留代理兜底）
-- 直播：12 组（不区分国内外，国内频道为主，包含初秋语•ipv4、范明明•ipv6、YueChan•综合、Yoursmile•综合，以及央视/卫视/地方、港澳台、海外和中文频道）
+- 直播：4 组实测可用源（不区分国内外，国内频道为主）：`初秋语•修复版`、`范明明•修复版`、`央视/卫视（直连备用）`、`海外中文/CCTV国际`。原失效的 `qist` 初秋语列表和范明明 IPv6 原列表已替换；`初秋语•修复版` 的央视/卫视需经 HA 代理，`范明明•修复版` 为 15 路直连视频
+- 直播代理：`meow.json` 内置按域名代理规则（21 个直播域名，代理 `http://192.168.1.96:7890`），只让直播走代理，点播直连
 - 主爬虫包：`https://raw.githubusercontent.com/akiivi/tvbox/meow/jar/spider.jar;md5;979a0f38641dc90f27fcb0f1209cf025`
 - 海外站点爬虫包：`https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6bea02aad5b5d6aba21074a`
 
-Meow TV 使用方式：在「设置 → 本机执行」启动本机网关，在「搜索与源 → 配置地址」填入订阅地址，读取后选择「切换（替换）」并确认导入；直播源未随配置带入时，可在「设置 → 直播源 → 从 TVBox / 源包导入直播源」粘贴同一个订阅地址导入。
+FongMi 使用方式：在「设置 → 配置地址」和「直播配置」填订阅地址，读取后选择「切换（替换）」并确认导入；直播页点直播配置行的小房子图标选择 `初秋语•修复版` 或 `范明明•修复版`。Meow TV 使用方式：在「设置 → 本机执行」启动本机网关，在「搜索与源 → 配置地址」填入订阅地址，读取后选择「切换（替换）」并确认导入。
 
 ## 仓库配置文件
 
@@ -20,8 +21,9 @@ Meow TV 使用方式：在「设置 → 本机执行」启动本机网关，在�
 
 | 配置 | 说明 |
 | --- | --- |
-| `meow.json` | Meow TV 点播（5 个海外站点）+ 直播（12 组）订阅 |
-| `MEOW.md` | 全部点播站点、直播源地址与本机网络测试记录 |
+| `meow.json` | FongMi / Meow TV 点播（5 个海外站点）+ 直播（4 组实测可用源）订阅 |
+| `live/fanmingming.m3u` | 范明明•修复版直播清单（15 路直连视频频道） |
+| `MEOW.md` | 全部点播站点、直播源地址、失效源替换记录与本机网络测试记录 |
 | `jar/spider.jar` | Meow 主爬虫包（dex） |
 
 ### `master` 分支
@@ -44,7 +46,7 @@ Meow TV 使用方式：在「设置 → 本机执行」启动本机网关，在�
 
 订阅示例：
 
-- Meow TV：`https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json`
+- FongMi / Meow TV：`https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json`
 - TVBox / OK影视：`https://raw.githubusercontent.com/akiivi/tvbox/master/jsm.json`
 
 GitHub 加速前缀可选：`https://github.moeyy.xyz`、`https://mirror.ghproxy.com/`、`https://gh-proxy.com/`、`https://ghproxy.net/`。
@@ -52,7 +54,7 @@ GitHub 加速前缀可选：`https://github.moeyy.xyz`、`https://mirror.ghproxy
 ## 客户端
 
 1. 猫窝 Meow TV：<https://github.com/upchr/meow>，使用 `meow` 分支订阅。
-2. OK影视：<https://github.com/FongMi/Release>，支持直播多线路、自动换源、直播倍速、手机投屏。
+2. OK影视 / FongMi：<https://github.com/FongMi/Release>，支持直播多线路、自动换源、直播倍速、手机投屏，支持配置内按域名代理。
 3. TVBoxOSC：<https://github.com/o0HalfLife0o/TVBoxOSC>，支持直播回放。
 4. takagen99：<https://github.com/takagen99/Box>，支持直播回放，界面美观。
 5. 皮皮虾：<https://t.me/pipixiawerun>，支持直播回放、弹幕。
@@ -62,7 +64,7 @@ GitHub 加速前缀可选：`https://github.moeyy.xyz`、`https://mirror.ghproxy
 
 所有以任何方式查看本仓库内容的人、或直接或间接使用本仓库内容的使用者都应仔细阅读此声明。本仓库管理者保留随时更改或补充此免责声明的权利。一旦使用、复制、修改了本仓库内容，则视为您已接受此免责声明。
 
-本仓库管理者不能保证本仓库内容的合法性、准确性、完整性和有效性，请根据情况自行判断。本仓库内容，仅用于测试和学习研究，禁止用于商业用途，不得将其用于违反国家、地区、组织等的法律法规或相关规定的其他用途，禁止任何公众号、自媒体进行任何形式的转载、发布，请不要在中华人民共和国境内使用本仓库内容，否则后果自负。
+本仓库管理者不能保证本仓库内容的合法性、准确性、完整性和有效性，请根据情况自行判断。本仓库内容，仅用于测试和学习研究，禁止用于商业用途，不得将其用于违反法律、地区、组织等的法律法规或相关规定的其他用途，禁止任何公众号、自媒体进行任何形式的转载、发布，请不要在中华人民共和国境内使用本仓库内容，否则后果自负。
 
 本仓库内容中涉及的第三方硬件、软件等，与本仓库内容没有任何直接或间接的关系。本仓库内容仅对部署和使用过程进行客观描述，不代表支持使用任何第三方硬件、软件。使用任何第三方硬件、软件，所造成的一切后果由使用的个人或组织承担，与本仓库内容无关。
 
