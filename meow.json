@@ -47,6 +47,10 @@
   ],
   "parses": [{"name":"盘古","type":0,"url":"https://www.playm3u8.cn/jiexi.php?url="},{"name":"8090g","type":0,"url":"https://www.8090g.cn/?url="},{"name":"CK","type":0,"url":"https://www.ckplayer.vip/jiexi/?url="},{"name":"m3u8","type":0,"url":"https://jx.m3u8.tv/jiexi/?url="},{"name":"云解","type":0,"url":"https://yparse.ik9.cc/index.php?url="},{"name":"淘片","type":0,"url":"https://jx.yparse.com/index.php?url="},{"name":"云解析","type":0,"url":"https://yparse.jn1.cc/index.php?url="},{"name":"Json聚合","type":3,"url":"Demo"}],
   "lives": [
+    {"name":"初秋语•ipv4","type":0,"url":"https://gh-proxy.com/https://raw.githubusercontent.com/qist/tvbox/master/list.txt"},
+    {"name":"范明明•ipv6","type":0,"url":"https://live.fanmingming.com/tv/m3u/ipv6.m3u"},
+    {"name":"YueChan•综合","type":0,"url":"https://gh-proxy.com/https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u"},
+    {"name":"Yoursmile•综合","type":0,"url":"https://agit.ai/Yoursmile7/TVBox/raw/branch/master/live.txt"},
     {"name":"精选综合（含海外）","type":0,"url":"https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/live.m3u8"},
     {"name":"国内+港澳台+海外","type":0,"url":"https://raw.githubusercontent.com/jamsluuuuu/iptv/main/china-hk-mo-tw-live.m3u"},
     {"name":"央视/卫视/地方","type":0,"url":"https://live.zbds.top/tv/iptv4.m3u"},
