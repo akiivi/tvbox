@@ -7,8 +7,8 @@
 - 分支：`meow`
 - 订阅地址：`https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json`
 - 详细说明与全部点播 / 直播地址：[MEOW.md](https://github.com/akiivi/tvbox/blob/meow/MEOW.md)
-- 点播：43 个 `csp_` 站点（40 个来自 `jsm.json` 的 `csp_` 站点 + 欧乐影院、爱壹帆、咕噜4K 3 个海外站点，海外站点需经代理）
-- 直播：12 组（以国内频道为主，包含初秋语•ipv4、范明明•ipv6、YueChan•综合、Yoursmile•综合，以及央视/卫视/地方、港澳台、海外和中文频道）
+- 点播：5 个海外站点（欧乐影院、爱壹帆、咕噜4K、爱瓜TV、优视频/U视），与 TVBox 的 `jsm.json` 明确区分，不再放国内/综合点播站；海外站点需经代理（爱瓜TV 直连也可达，配置仍保留代理兜底）
+- 直播：12 组（不区分国内外，国内频道为主，包含初秋语•ipv4、范明明•ipv6、YueChan•综合、Yoursmile•综合，以及央视/卫视/地方、港澳台、海外和中文频道）
 - 主爬虫包：`https://raw.githubusercontent.com/akiivi/tvbox/meow/jar/spider.jar;md5;979a0f38641dc90f27fcb0f1209cf025`
 - 海外站点爬虫包：`https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6bea02aad5b5d6aba21074a`
 
@@ -20,7 +20,7 @@ Meow TV 使用方式：在「设置 → 本机执行」启动本机网关，在�
 
 | 配置 | 说明 |
 | --- | --- |
-| `meow.json` | Meow TV 点播（43 个站点）+ 直播（12 组）订阅 |
+| `meow.json` | Meow TV 点播（5 个海外站点）+ 直播（12 组）订阅 |
 | `MEOW.md` | 全部点播站点、直播源地址与本机网络测试记录 |
 | `jar/spider.jar` | Meow 主爬虫包（dex） |
 
