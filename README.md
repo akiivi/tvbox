@@ -7,13 +7,16 @@
 - 分支：`meow`
 - 订阅地址：`https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json`
 - 详细说明与全部点播 / 直播地址：[MEOW.md](https://github.com/akiivi/tvbox/blob/meow/MEOW.md)
-- 点播：5 个海外站点（欧乐影院、爱壹帆、咕噜4K、爱瓜TV、优视频/U视），与 TVBox 的 `jsm.json` 明确区分，不再放国内/综合点播站；海外站点需经代理（爱瓜TV 直连也可达，配置仍保留代理兜底）
-- 直播：4 组实测可用源（不区分国内外，国内频道为主）：`初秋语•修复版`、`范明明•修复版`、`央视/卫视（直连备用）`、`海外中文/CCTV国际`。原失效的 `qist` 初秋语列表和范明明 IPv6 原列表已替换；`初秋语•修复版` 的央视/卫视需经 HA 代理，`范明明•修复版` 为 15 路直连视频
-- 直播代理：`meow.json` 内置按域名代理规则（21 个直播域名，代理 `http://192.168.1.96:7890`），只让直播走代理，点播直连
+- 点播：5 个海外站点（欧乐影院、爱壹帆、咕噜4K、爱瓜TV、优视频/U视），与 TVBox 的 `jsm.json` 明确区分，不再放国内/综合点播站；点播域名不写入直播代理规则，保持直连
+- 直播：3 组按 2026-12-29 实测重建的源（不区分国内外，国内频道为主）：
+  - `实测精选（直连 132 路）`：<https://raw.githubusercontent.com/akiivi/tvbox/meow/live/curated.m3u>，央视 19 + 卫视 34 + 地方 45 + 港澳台 9 + 国际 25，全部直连且经 TS/PMT 确认有视频轨
+  - `央视全套（需代理 22 路）`：<https://raw.githubusercontent.com/akiivi/tvbox/meow/live/cctv-proxy.m3u>，CCTV-1～17、CCTV-5+、CCTV-16 4K 等，仅 `mursor.ottiptv.cc` 走 HA 代理
+  - `在线公网精选（yonsm）`：<https://yonsm.github.io/IPTV/online/gwjx.m3u8>，上游动态列表，作为补充
+- 直播代理：`meow.json` 仅保留 1 个精确域名 `mursor.ottiptv.cc` → `http://192.168.1.96:7890`；直连精选、yonsm 动态组和 5 个点播站点都不走代理
 - 主爬虫包：`https://raw.githubusercontent.com/akiivi/tvbox/meow/jar/spider.jar;md5;979a0f38641dc90f27fcb0f1209cf025`
 - 海外站点爬虫包：`https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6bea02aad5b5d6aba21074a`
 
-FongMi 使用方式：在「设置 → 配置地址」和「直播配置」填订阅地址，读取后选择「切换（替换）」并确认导入；直播页点直播配置行的小房子图标选择 `初秋语•修复版` 或 `范明明•修复版`。Meow TV 使用方式：在「设置 → 本机执行」启动本机网关，在「搜索与源 → 配置地址」填入订阅地址，读取后选择「切换（替换）」并确认导入。
+FongMi 使用方式：在「设置 → 配置地址」和「直播配置」填订阅地址，读取后选择「切换（替换）」并确认导入；直播页点直播配置行的小房子图标，优先选 `实测精选（直连 132 路）`，需要完整央视频道时再选 `央视全套（需代理 22 路）`。Meow TV 使用方式：在「设置 → 本机执行」启动本机网关，在「搜索与源 → 配置地址」填入订阅地址，读取后选择「切换（替换）」并确认导入。
 
 ## 仓库配置文件
 
@@ -21,9 +24,11 @@ FongMi 使用方式：在「设置 → 配置地址」和「直播配置」填�
 
 | 配置 | 说明 |
 | --- | --- |
-| `meow.json` | FongMi / Meow TV 点播（5 个海外站点）+ 直播（4 组实测可用源）订阅 |
-| `live/fanmingming.m3u` | 范明明•修复版直播清单（15 路直连视频频道） |
-| `MEOW.md` | 全部点播站点、直播源地址、失效源替换记录与本机网络测试记录 |
+| `meow.json` | FongMi / Meow TV 点播（5 个海外站点）+ 直播（3 组）订阅 |
+| `live/curated.m3u` | 实测精选直连清单（132 路，全部有视频轨） |
+| `live/cctv-proxy.m3u` | 央视全套代理清单（22 路，仅 mursor 域名走 HA 代理） |
+| `live/fanmingming.m3u` | 旧版范明明修复清单（15 路，保留但不再引用） |
+| `MEOW.md` | 全部点播站点、直播源地址、本轮实测与失效源替换记录 |
 | `jar/spider.jar` | Meow 主爬虫包（dex） |
 
 ### `master` 分支
@@ -82,7 +87,7 @@ GitHub 加速前缀可选：`https://github.moeyy.xyz`、`https://mirror.ghproxy
 
 提示：如果遇到极速 GO 原画反复快速报错，不一定是被封号，可尝试杀掉播放器重启，或重启整个播放设备解决。
 
-提示 2：如果遇到“转存原画”速度被限制在 2M 左右，请尝试在阿里云盘 APP 里退出登录，重新登录，然后删除播放设备 SD 卡的 TV 目录。
+提示 2：如果遇到视频下载速度被限制在 2M 左右，请尝试在阿里云盘 APP 里退出登录，重新登录，然后删除播放设备 SD 卡的 TV 目录。
 
 ## 常见问题
 
