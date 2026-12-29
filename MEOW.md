@@ -1,0 +1,88 @@
+# Meow TV 订阅说明（meow 分支）
+本分支给猫窝 Meow TV 使用，包含点播站点和直播源。点播用 `csp_` 站点 + dex 爬虫包，适合电视「本机执行」；直播以国内频道为主，同时保留港澳台、海外及中文频道列表供切换。
+## 订阅地址
+```text
+https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json
+```
+## 配置文件
+| 配置 | 说明 |
+| --- | --- |
+| `meow.json` | Meow TV 点播 + 直播订阅 |
+| `jar/spider.jar` | 爬虫包（dex），点播站点共用 |
+
+爬虫包地址：
+
+```text
+https://raw.githubusercontent.com/akiivi/tvbox/meow/jar/spider.jar;md5;979a0f38641dc90f27fcb0f1209cf025
+```
+
+## 点播站点（40 个）
+| # | 名称 | key | 接口 |
+| --- | --- | --- | --- |
+| 1 | 飞宇影院 | `fyyy` | `csp_XBPQ` |
+| 2 | 热播 • APP | `热播影视` | `csp_AppRJ` |
+| 3 | 一起 • APP | `一起影视` | `csp_AppYQK` |
+| 4 | 看么 • APP | `看么` | `csp_KanJuMe` |
+| 5 | 咕噜 • APP | `咕噜` | `csp_Gulu` |
+| 6 | 多多 • 4K | `多多` | `csp_PanWebShare` |
+| 7 | 师兄 • APP | `师兄` | `csp_AppV7` |
+| 8 | 剧圈 • APP | `剧圈99` | `csp_App99` |
+| 9 | 半日 • APP | `半日99` | `csp_App99` |
+| 10 | 天堂 • APP | `天堂` | `csp_AppDrama` |
+| 11 | 橘汁 • APP | `橘汁` | `csp_AppDrama` |
+| 12 | 华谊 • APP | `华谊` | `csp_AppDrama` |
+| 13 | 苹果 • APP | `苹果` | `csp_AppDrama` |
+| 14 | 蓝鹰 • APP | `蓝鹰` | `csp_AppQi` |
+| 15 | 蓝鸟 • APP | `蓝鸟` | `csp_AppQi` |
+| 16 | 看剧 • 影视 | `看剧` | `csp_KanJuAI` |
+| 17 | 星辰 • 影视 | `星辰影视` | `csp_XingChen` |
+| 18 | 旺旺 • 影视 | `旺旺影视` | `csp_Wwys` |
+| 19 | 独播 • 影视 | `独播影视` | `csp_Duboku` |
+| 20 | 瓜子 • 影视 | `瓜子影视` | `csp_Gz360` |
+| 21 | 金牌 • 影视 | `金牌影视` | `csp_Jpys` |
+| 22 | 爱看 • 影视 | `爱看机器人` | `csp_Ikanbot` |
+| 23 | 1905 • 影视 | `1905` | `csp_Web1905` |
+| 24 | 玩偶 • 4K | `玩偶` | `csp_Wogg` |
+| 25 | 快映 • 4K | `快映` | `csp_PanWebShare` |
+| 26 | 木偶 • 4K | `木偶` | `csp_PanWebShare` |
+| 27 | 闪电 • 4K | `闪电` | `csp_PanWebShare` |
+| 28 | 虎斑 • 4K | `虎斑` | `csp_PanWebShare` |
+| 29 | 花卷 • 4K | `花卷` | `csp_PanWebShareHJ` |
+| 30 | 立播 • 4K | `立播` | `csp_Libvio` |
+| 31 | 七味 • 4K | `七味` | `csp_Qiwei` |
+| 32 | 指南 • 4K | `指南` | `csp_4KZhinan` |
+| 33 | 茉莉 • 4K | `茉莉` | `csp_HDmoli` |
+| 34 | 泡沫 • 4K | `泡沫` | `csp_Pomo` |
+| 35 | 搬运 • 4K | `搬运` | `csp_BanYunDao` |
+| 36 | 荐片 • 磁力 | `荐片` | `csp_JianPian` |
+| 37 | 美剧迷 • 磁力 | `美剧迷` | `csp_MeijuMi` |
+| 38 | 电影港 • 磁力 | `电影港` | `csp_DianYingG` |
+| 39 | New6V • 磁力 | `New6v` | `csp_New6v` |
+| 40 | 迅雷吧 • 磁力 | `迅雷吧` | `csp_Xunlei8` |
+
+## 直播源（8 组）
+| # | 名称 | 地址 |
+| --- | --- | --- |
+| 1 | 精选综合（含海外） | <https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/live.m3u8> |
+| 2 | 国内+港澳台+海外 | <https://raw.githubusercontent.com/jamsluuuuu/iptv/main/china-hk-mo-tw-live.m3u> |
+| 3 | 央视/卫视/地方 | <https://live.zbds.top/tv/iptv4.m3u> |
+| 4 | CCTV专用 | <https://peterhchina.github.io/iptv/CNTV-V4.m3u> |
+| 5 | 中文频道 | <https://iptv-org.github.io/iptv/languages/zho.m3u> |
+| 6 | 香港澳门 | <https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/hmtv.m3u8> |
+| 7 | 台湾 | <https://raw.githubusercontent.com/deshicunxinzhi/iptv-live/main/channels/tw.m3u8> |
+| 8 | 国内综合（备用） | <https://epg.pw/test_channels.m3u> |
+
+## 使用方式
+1. Meow TV「设置 → 本机执行」启动本机网关。
+2. 「搜索与源 → 配置地址」填订阅地址，读取后选「切换（替换）」并确认导入。
+3. 直播源如未随配置带入，在「设置 → 直播源 → 从 TVBox / 源包导入直播源」粘贴同一个订阅地址，勾选导入。
+4. 点播在首页/搜索使用，直播在独立「直播」入口切换源。
+
+## 代理与测试说明
+- `meow.json` 的 `proxy` 列表保留了常见海外/仓库域名，供支持按 host 代理的客户端使用；Meow 自身的全局代理在「设置 → 网络与加速 → 代理」配置。
+- 电视原生播放器默认直连，如需播放流量也走代理，需开启「原生播放器（TV / iOS）也走代理」。
+- 代理可以绕开直连线路被限速/封锁的场景，但会消耗代理流量；若瓶颈在代理节点或源站本身，则无法绕开。
+
+## 上游说明
+- 点播站点整理自现有 `jsm.json` 中的 `csp_` 站点，爬虫包为仓库内 `jar/spider.jar`。
+- 直播列表来自公开聚合源：`deshicunxinzhi/iptv-live`、`jamsluuuuu/iptv`、`iptv-org/iptv`、`live.zbds.top`、`peterhchina/iptv`、`epg.pw`。
