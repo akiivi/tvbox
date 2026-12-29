@@ -7,7 +7,7 @@ OK影视、TVBox 配置文件。所有资源均来自于各路大神无私分享
 - 分支：`meow`
 - 订阅地址：`https://raw.githubusercontent.com/akiivi/tvbox/meow/meow.json`
 - 详细说明与全部点播/直播地址：[MEOW.md](./MEOW.md)
-- 点播：43 个 `csp_` 站点（含欧乐影院、爱壹帆、咕噜4K 3 个需经代理的海外源）；直播：8 组（国内为主，另含港澳台/海外/中文频道可切换）
+- 点播：43 个 `csp_` 站点（含欧乐影院、爱壹帆、咕噜4K 3 个需经代理的海外源）；直播：12 组（含补回的初秋语•ipv4、范明明•ipv6、YueChan、Yoursmile）
 - 主爬虫包：`https://raw.githubusercontent.com/akiivi/tvbox/meow/jar/spider.jar;md5;979a0f38641dc90f27fcb0f1209cf025`
 - 海外站点爬虫包：`https://raw.githubusercontent.com/nitan-tv/nitan/main/nitan.png;md5;398a2603a6bea02aad5b5d6aba21074a`
 
